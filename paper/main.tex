@@ -1,0 +1,573 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact Quadratic Certificates for Seven-Vertex Graph Tensors},pdfauthor={Gutao Du},pdfsubject={Asymptotic tensor rank}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\G}[1]{\mathrm{G}7.#1}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\kp}{\kappa_{\mathrm P}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.045}
+\title[Exact Quadratic Certificates for Seven-Vertex Graph Tensors]{\large Exact Quadratic Certificates for Seven-Vertex Graph Tensors}
+\author{Gutao Du}
+\date{December 17, 2026}
+\makeatletter
+\let\notedate\@date
+\let\@date\@empty
+\renewcommand{\@setauthors}{\begingroup\centering
+\large\authors\par\vskip 3pt\normalfont\small
+\href{mailto:xuexihao888@gmail.com}{\texttt{xuexihao888@gmail.com}}\par
+\vskip 6pt\notedate\par\endgroup}
+\makeatother
+\begin{document}
+\begin{abstract}
+We give exact quadratic certificates for 24 of the 27 graphs left open in
+Tomar's seven-vertex census. For each of the 24, the Ptolemaic and
+$\cat$ relaxations equal the three-block lower bound. These geometric
+equalities are unconditional. Under the tensor hypotheses of Tomar's
+Theorem 8.34, they bring the number of connected seven-vertex graphs
+with known exponent to 850 out of 853. For two of the remaining graphs,
+a spectral midpoint inequality gives an upper bound of $10.146$, whereas
+the $\cat$ relaxation exceeds $10.146585$. We give the additional
+hypothesis explicitly. The accompanying integer certificates can be
+checked without an optimization solver.
+\end{abstract}
+\makeatletter
+\begingroup
+\let\uppercasenonmath\@gobble
+\maketitle
+\endgroup
+\makeatother
+\section{Results}
+A graph tensor places one independent shared index on each edge.
+Grouping the vertices into three blocks turns it into a rectangular matrix
+multiplication tensor. How often does the best such grouping give the
+exact asymptotic rank exponent?
+
+Tomar \cite[Theorem 8.34 and Remark 8.35]{T} obtained a conditional
+answer for 826 of the 853 connected graphs on seven vertices. The 27
+exceptions fall into two classes. For 24 graphs the interval computation
+did not finish. For three others, explicit configurations in products
+of trees give a $\cat$ relaxation strictly above the grouping bound.
+We use Tomar's numbering throughout. Let $\cA$ be the 24 graphs in
+Table~\ref{tab:census}.
+
+\begin{theorem}\label{thm:main}
+For every $G\in\cA$,
+\[
+                    L(G)=\kappa(G)=\kp(G).
+\]
+Under hypotheses \textup{(H1), (H3), (H5), (H6), (H13)} of \cite{T},
+$\tau_{\F}(G)=L(G)$ over every field $\F$. For $\G{471},\G{521},\G{620}$
+the conclusion does not require \textup{(H13)}.
+\end{theorem}
+
+Our proof multiplies pairs of nonnegative linear forms and adds
+Ptolemy inequalities. All terms then have degree two. There are only
+253 coefficients to check in each identity, regardless of the size of
+its integer multipliers. Sixteen graphs need just one identity each.
+
+For the other three graphs we obtain the following bounds, with the
+tensor inputs specified in Sections~\ref{sec:input} and~\ref{sec:mid}.
+\[
+\begin{aligned}
+  8.45&\le \tau_{\F}(\G{753})\le 8.47,\\
+  10.125&\le\tau_{\F}(\G{763})\le\tau_{\F}(\G{764})\le10.146.
+\end{aligned}
+\]
+The last upper bound uses a spectral condition. It lies strictly below
+the $\cat$ relaxation for both graphs. All three questions of equality with $L$
+remain open.
+
+\newpage
+\section{Tensor inputs and a matching tree}\label{sec:input}
+Let $G=(V,E)$ be a finite simple graph with at least one edge. For an
+integer $q\ge2$, take the tensor product of
+$\sum_{i=1}^{q}e_i\otimes e_i$ over the edges, grouping all factors
+incident to each vertex. Write $T_{\F}(G,q)$ for the result and set
+\[
+ \tau_{\F}(G)=\log_2\widetilde R_{\F}(T_{\F}(G,2)),\qquad
+ \widetilde R_{\F}(T)=\lim_{k\to\infty}R_{\F}(T^{\otimes k})^{1/k}.
+\]
+Here $R_{\F}$ denotes tensor rank and powers group corresponding parties.
+For a map $V\to\{0,1,2\}$, let $a,b,c$ count edges between blocks
+$01,02,12$, respectively. Empty blocks are allowed. Put $Q=ab+ac+bc$ and
+\begin{equation}\label{eq:omega}
+ \Omega(a,b,c)=
+ \begin{cases}
+ Q^2/(4abc)&\text{if }2\max\{ab,ac,bc\}<Q,\\
+ \max\{a+b,a+c,b+c\}&\text{otherwise}.
+ \end{cases}
+\end{equation}
+The maximum of $\Omega$ over these maps is $L(G)$ \cite{W,T}.
+
+For a pseudometric $d$ write
+\[
+ S_G(d)=\sum_{ij\in E}d_{ij},\qquad
+ C(d)=4\max_{\lambda_i\ge0,\,\sum_i\lambda_i=1}
+                \sum_{i<j}\lambda_i\lambda_j d_{ij}.
+\]
+Two bounds can coincide even if no optimal cut attains the
+exponent. For instance, the largest cut of $\G{240}$ has size seven,
+while a three-block assignment gives $169/24$.
+
+The supremum of $S_G(d)/C(d)$ over nonzero distance tables induced
+by points in $\cat$ spaces is $\kappa(G)$. Allowing all Ptolemaic
+pseudometrics gives $\kp(G)$. Points may coincide.
+
+\head{Dependence on tensor results}
+Tomar's Proposition 8.2 uses the lower bound in the rectangular
+matrix multiplication formula (H13) \cite{N} to obtain $L\le\tau_{\F}$.
+If a cut attains $L$, flattening suffices. For the upper bound we use
+the spectral duality argument in \cite[Theorem 8.3 and Proposition 8.4]{T}.
+Under price calculus (H1), scalar extension (H3), geodesic extension
+(H5) and curvature (H6) \cite{E}, normalized spectral wire prices give
+$\cat$ distances with $C(d)\le1$ and $\tau_{\F}$ is the maximum of
+$S_G(d)$ over these prices. The mass bound originates in Zhou's work
+\cite{Z}. In particular $\tau_{\F}\le\kappa$.
+
+\begin{lemma}[Tripod bound, cf.\ {\cite[Section 8]{T}}]\label{lem:tree}
+For every finite simple graph with an edge, $L\le\kappa\le\kp$.
+\end{lemma}
+\begin{proof}
+The second inequality follows from Ptolemy's inequality in $\cat$
+spaces. In the second case of \eqref{eq:omega}, merge two blocks and
+use a unit segment for the resulting cut. In the first case put
+$p=(ab,ac,bc)/Q$ and $D_{ii}=0$. For distinct $i,j,k$ put
+$D_{ij}=(1-2p_k)/(4p_ip_j)$. Since $0<p_i<1/2$,
+\[
+ D_{ij}+D_{ik}-D_{jk}=
+ \frac{p_i^2-(p_j-p_k)^2}{4p_ip_jp_k}>0.
+\]
+Half this expression gives the arm length $r_i$ of a tripod. Place
+each block at its tip. For block masses $t_i$ the objective in $C$ is
+$4\sum_i r_it_i(1-t_i)$. It is concave and $Dp=\frac12\mathbf1$,
+so the maximum is $1$ at $p$. Substitution gives
+$aD_{01}+bD_{02}+cD_{12}=Q^2/(4abc)$.
+\end{proof}
+
+\newpage
+\section{A quadratic certificate for a linear bound}\label{sec:quad}
+Let $z\ge C(d)$, let $N/M$ be the proposed upper bound in lowest
+terms, and put $S=M S_G(d)-Nz$. A two-point distribution gives
+$d_{ij}\le z$. To rule out $S>0$, we may assume $z>0$ and use $S$
+itself as a nonnegative linear form. The other basic forms are
+\begin{equation}\label{eq:forms}
+\begin{gathered}
+ z,\quad d_{ij},\quad z-d_{ij},\quad d_{ij}+d_{ik}-d_{jk},\\
+ F_u=\Big(\sum_i u_i\Big)^2z-4\sum_{i<j}u_i u_jd_{ij},
+ \qquad u\in\Z_{\ge0}^{V}.
+\end{gathered}
+\end{equation}
+Indeed $F_u\ge0$ by normalizing $u$ to a probability vector when
+$u\ne0$. For four distinct labels we also use
+\[
+ P_{ij|kl}=d_{ik}d_{jl}+d_{il}d_{jk}-d_{ij}d_{kl}\ge0 .
+\]
+
+\head{Symmetry and splitting}
+Choose an unordered pair $e$. Relabel the configuration by an
+automorphism so that $d_e$ is minimal in its orbit. We can then use
+$d_f-d_e$ for all pairs $f$ in that orbit. Repeat inside the setwise
+stabilizer of $e$. Each later relabelling permutes the earlier orbits
+and fixes the earlier chosen pairs, so all earlier inequalities persist.
+We call the successive pairs anchors. This procedure never averages
+distance tables.
+
+A binary split at $(ij,m)$ adds $mz-64d_{ij}$ on the left and
+$64d_{ij}-mz$ on the right. Both children include the common boundary.
+Let $\mathcal L$ denote the forms available at a leaf, including all
+the signs encountered on its path.
+
+\begin{proposition}\label{prop:cert}
+Suppose every leaf of a finite tree as above has the formal identity
+\begin{equation}\label{eq:certificate}
+ D zS+\sum_r c_r f_rg_r+\sum_s b_s Q_s=0
+\end{equation}
+with $D,c_r,b_s$ positive integers, $f_r,g_r\in\mathcal L$, and $Q_s$
+homogeneous quadratics nonnegative on the configurations at that leaf.
+Then $M S_G(d)\le Nz$ on the original class of configurations, provided
+the class is invariant under the relabellings.
+\end{proposition}
+\begin{proof}
+Any counterexample can be relabelled and followed to a leaf.
+At that leaf the first summand is strictly positive and every
+remaining summand is nonnegative.
+\end{proof}
+
+\head{Example}
+For $\G{275}$ the edges are $03,05,06,14,16,25,35,36,46,56$.
+The word $1211100$ assigns the seven vertices, in order, to blocks
+with counts $(6,1,1)$. Thus $S=24S_G-169z$. The anchor is $04$.
+The only split is at $d_{56}=9z/16$. The left identity has 227
+weighted terms besides $DzS$, and the right identity has 224.
+Both use only products and Ptolemy quadratics. The two identities are
+stored in \texttt{census/proofs/275.json.gz} in the supplement.
+
+\begin{figure}[h]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(380,93)
+\linethickness{.5pt}
+\put(16,12){\line(1,0){72}}\put(16,12){\line(1,2){36}}
+\put(52,84){\line(1,-2){36}}
+\put(16,12){\line(3,2){36}}\put(52,36){\line(3,-2){36}}
+\put(52,36){\line(0,1){48}}\put(52,84){\line(-1,0){38}}
+\put(88,12){\line(1,0){58}}\put(88,12){\line(1,2){29}}
+\put(117,70){\line(1,-2){29}}
+\put(16,12){\circle*{4}}\put(52,84){\circle*{4}}\put(88,12){\circle*{4}}
+\put(52,36){\circle*{4}}\put(14,84){\circle*{4}}
+\put(117,70){\circle*{4}}\put(146,12){\circle*{4}}
+\small
+\put(13,0){0}\put(56,80){5}\put(85,0){6}\put(55,37){3}
+\put(5,80){2}\put(114,75){1}\put(144,0){4}
+\put(194,70){\makebox(175,10){$d_{56}=9z/16$}}
+\put(281,66){\line(-2,-1){44}}\put(281,66){\line(2,-1){44}}
+\put(187,27){\makebox(100,12){$16d_{56}\le9z$}}
+\put(275,27){\makebox(100,12){$16d_{56}\ge9z$}}
+\put(187,12){\makebox(100,10){227 terms}}
+\put(275,12){\makebox(100,10){224 terms}}
+\end{picture}
+\caption{The graph $\G{275}$ and its certificate tree after anchoring $04$.}
+\end{figure}
+
+\newpage
+\section{The twenty-four equalities}
+\begin{table}[h]
+\caption{Exact certificates for $\cA$. The first column omits the prefix
+$\mathrm{G}7.$. A word lists the block of each vertex from 0 to 6.
+Terms exclude $DzS$. The last column counts Ptolemy terms.}
+\label{tab:census}
+\centering
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{rcccrrr}
+\toprule
+Graph & Word & $(a,b,c)$ & $L$ & Leaves & Terms & Ptolemy\\
+\midrule
+240 & \texttt{1211100} & $(6,1,1)$ & $169/24$ & 3 & 731 & 36\\
+275 & \texttt{1211100} & $(6,1,1)$ & $169/24$ & 2 & 451 & 26\\
+358 & \texttt{2211100} & $(5,3,3)$ & $169/20$ & 1 & 228 & 14\\
+446 & \texttt{2111200} & $(5,3,3)$ & $169/20$ & 2 & 489 & 22\\
+471 & \texttt{0000111} & $(9,0,0)$ & $9$ & 1 & 240 & 11\\
+473 & \texttt{2221100} & $(4,4,3)$ & $25/3$ & 1 & 208 & 10\\
+487 & \texttt{1210001} & $(6,1,1)$ & $169/24$ & 4 & 967 & 64\\
+521 & \texttt{0000111} & $(9,0,0)$ & $9$ & 1 & 242 & 18\\
+620 & \texttt{0001110} & $(9,0,0)$ & $9$ & 1 & 247 & 21\\
+729 & \texttt{1112000} & $(6,1,1)$ & $169/24$ & 6 & 1473 & 94\\
+732 & \texttt{2110001} & $(6,2,2)$ & $49/6$ & 1 & 236 & 17\\
+734 & \texttt{2110001} & $(6,2,2)$ & $49/6$ & 1 & 242 & 18\\
+751 & \texttt{2211100} & $(5,3,3)$ & $169/20$ & 1 & 241 & 11\\
+752 & \texttt{2110100} & $(6,2,2)$ & $49/6$ & 1 & 247 & 15\\
+756 & \texttt{2200110} & $(5,4,3)$ & $2209/240$ & 1 & 242 & 14\\
+757 & \texttt{2210001} & $(5,4,3)$ & $2209/240$ & 1 & 247 & 17\\
+761 & \texttt{2110001} & $(7,2,2)$ & $64/7$ & 1 & 247 & 20\\
+771 & \texttt{1120020} & $(5,4,3)$ & $2209/240$ & 4 & 1000 & 65\\
+777 & \texttt{2211001} & $(5,3,3)$ & $169/20$ & 1 & 95 & 3\\
+780 & \texttt{2200110} & $(5,4,3)$ & $2209/240$ & 4 & 1000 & 72\\
+781 & \texttt{2210001} & $(5,4,3)$ & $2209/240$ & 3 & 736 & 43\\
+793 & \texttt{1201100} & $(8,2,2)$ & $81/8$ & 1 & 239 & 18\\
+804 & \texttt{2111000} & $(8,2,2)$ & $81/8$ & 1 & 238 & 21\\
+813 & \texttt{2001120} & $(5,4,3)$ & $2209/240$ & 1 & 232 & 19\\
+\midrule
+\multicolumn{4}{l}{Total}&44&10,518&669\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each graph the word in Table~\ref{tab:census} gives the displayed
+score. Enumeration of the $3^7$ words with integer comparisons in
+\eqref{eq:omega} verifies maximality. Take $z=C(d)$ for a Ptolemaic
+pseudometric. The 44 identities in the supplement pass the coefficient
+test of Section~\ref{sec:check} with $N/M$ as in the table.
+Every $Q_s$ here is a Ptolemy form. Proposition~\ref{prop:cert}
+gives $\kp(G)\le L(G)$, and Lemma~\ref{lem:tree} gives the reverse
+inequalities. Apply the tensor inputs of Section~\ref{sec:input}.
+The three words with score $9$ use only two blocks.
+\end{proof}
+
+\head{Scope of the count}
+The graph list agrees with the \texttt{box\_unfinished} entry in
+Tomar's version 5 census \cite{Data}. Adding these 24 cases to the
+826 cases of \cite[Theorem 8.34]{T} gives 850 under the same hypotheses.
+The three other graphs require a separate analysis because for each
+of them $\kappa>L$.
+
+\newpage
+\section{A spectral midpoint bound}\label{sec:mid}
+Write $A,B,C$ for the cliques in $K_m\vee(K_n\sqcup K_2)$,
+in the order $|A|=n$, $|B|=2$, $|C|=m$, with $C$ joined to both
+other cliques. The choices $(n,m)=(4,1),(3,2)$ give $\G{753}$ and
+$\G{764}$. Removing the edge in $C$ from $\G{764}$ gives $\G{763}$.
+
+\head{Additional input (M)}
+For a chord $ab$ of length $\ell$, let $r_i$ be the distance from its
+midpoint to site $i$. We use the following spectral inequality from
+Jiang \cite[Lemma 2]{J}, stated with a bound $z$ on the shared-label
+price. In the spectral application $z=1$.
+\begin{equation}\tag{M}\label{eq:M}
+ r_i\le z-\ell/2,\qquad
+ r_i^2\le z(z-\ell)+\big(\max\{d_{ia},d_{ib}\}+\ell/2-z\big)^2 .
+\end{equation}
+Jiang works with six sites. The proof only uses the three sites $a,b,i$
+and an upper bound on their diagonal price, which follows by restricting
+the diagonal on all seven sites. It uses the tangent-cone comparison
+of \cite[Lemmas 5.2, 7.2 and 7.3]{AMW}. We keep \eqref{eq:M} as an
+explicit input to the bounds for $\G{763}$ and $\G{764}$.
+
+To see the role of the price bound, the comparison places the chord
+endpoints at $(\pm\ell/2,0)$ in a half-plane and preserves the third
+point's distance $r_i$ to the origin. Its distances $p,q$ to the endpoints
+satisfy $p+q\le2z-\ell$ by the half-perimeter bound, and both are at most
+$h=\max(d_{ia},d_{ib})$ by contraction. Put $u=z-\ell/2$. Then
+$r_i\le(p+q)/2\le u$. If $h\ge u$, convexity gives
+$p^2+q^2\le h^2+(2u-h)^2$ since $h\le z\le2u$.
+For $h<u$ the same bound follows from $p^2+q^2\le 2h^2$.
+Now $2r_i^2=p^2+q^2-\ell^2/2$ gives \eqref{eq:M}.
+
+\begin{lemma}\label{lem:mid}
+Put $w=d_{ij}$ and define
+\[
+ U_i=\tfrac12(d_{ia}^2+d_{ib}^2)-\tfrac14\ell^2,\qquad
+ J_i=z(z-\ell)+\sum_{v\in\{a,b\}}(d_{iv}+\ell/2-z)^2 .
+\]
+For $0\le t\le1$ the following quadratics are nonnegative on $\cat$
+configurations satisfying \eqref{eq:M}.
+\begin{align*}
+ R_0&=U_j-2tz(w+\ell/2-z)+t^2z^2,\\
+ R_1&=(1-t)U_i+tU_j-t(1-t)w^2,\\
+ R_2&=(1-t)J_i+tU_j-t(1-t)w^2.
+\end{align*}
+The assertion for $R_1$ holds without \eqref{eq:M}.
+\end{lemma}
+\begin{proof}
+The $\cat$ midpoint inequality gives $r_i^2\le U_i$. The square
+in \eqref{eq:M} is one of the two squares in $J_i$, so $r_i^2\le J_i$.
+Since $w\le r_i+r_j$, we have $w+\ell/2-z\le r_j$ under \eqref{eq:M}.
+Thus $R_0\ge(r_j-tz)^2$. Both remaining expressions are bounded below
+by $((1-t)r_i-tr_j)^2$, using only $U_i,U_j$ in the case of $R_1$.
+\end{proof}
+
+\head{Choosing a representative}
+For these three graphs, choose an assignment of the seven labels to
+the original seven sites that maximizes $S_G$, allowing repetitions.
+The original assignment is available. The bound $z$ remains valid
+because masses push forward under the assignment, and a triple of
+chosen sites still satisfies the same midpoint bounds when these are
+assumed. We may use the loss in score under any transposition or
+single-label reassignment as a nonnegative linear form. Graph
+automorphisms preserve maximality, so the anchor procedure still applies.
+
+\newpage
+\section{Two strict relaxation gaps}
+\begin{theorem}\label{thm:gaps}
+We have $8.461918<\kappa(\G{753})\le847/100$. Under the tensor
+inputs of Section~\ref{sec:input} and \eqref{eq:M}, each
+$G\in\{\G{763},\G{764}\}$ satisfies
+\[
+ \frac{81}{8}\le\tau_{\F}(G)\le\frac{5073}{500}
+       <10.146585<\kappa(G).
+\]
+In particular $\kappa(G)-\tau_{\F}(G)>117/200000$ for both graphs.
+\end{theorem}
+\begin{proof}
+Apply Proposition~\ref{prop:cert} after the maximizing assignment of
+Section~\ref{sec:mid}. In addition to Ptolemy forms, allow squares of
+integer linear forms and $4096R_k$ from Lemma~\ref{lem:mid} with
+$t\in\{0,1/64,\ldots,1\}$. The factor $4096$ clears the denominators.
+The supplement verifies the following counts.
+\begin{center}
+\small
+\begin{tabular}{crrrrrr}
+\toprule
+Graph & $N/M$ & Leaves & Terms & $R_0$ & $R_1$ & $R_2$\\
+\midrule
+$\G{753}$ & $847/100$ & 40 & 10,120 & 0 & 266 & 0\\
+$\G{764}$ & $5073/500$ & 91 & 23,023 & 36 & 253 & 327\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\G{753}$ we can take $z=C(d)$ on every $\cat$ configuration,
+since neither $R_0$ nor $R_2$ occurs. For $\G{764}$ take $z=1$ on
+normalized spectral configurations. Deleting edge $56$ only decreases
+the score, giving the same bound for $\G{763}$. The words $0001112$
+and $0000122$ attain $169/20$ for $\G{753}$ and $81/8$ for both
+other graphs, respectively. Enumeration verifies optimality.
+
+For the strict lower bounds on $\kappa$ we recheck Tomar's
+configurations \cite[Theorem 8.15 and ancillary files]{T,Data}.
+In the Euclidean product of two metric stars, put the $n$ sites of
+$A$ on distinct arms of the first star at radius $a$. On the second
+star put $B$ on two distinct arms at radius $b$ and all $m$ sites of
+$C$ on a third arm at radius $r$. Unused coordinates are centers.
+Use
+\[
+ (a,b,r)=
+ \begin{cases}
+ (30239,28009,50000)/50000 &(n=4),\\
+ (17755,9534,90466)/100000 &(n=3).
+ \end{cases}
+\]
+Put $x=\sqrt{a^2+r^2}$, $y=\sqrt{a^2+b^2}$, $w=b+r$.
+Then $S_G=n(n-1)a+2b+nmx+2mw$. At fixed total masses $p,q$
+on $A,B$, uniform weights within each maximize the energy by minimizing
+the sum of squared weights. Thus $C(d)/2$ is the maximum on the
+mass simplex of
+\[
+ 2xp+2wq-\big(2x-2a(n-1)/n\big)p^2
+ -2(x+w-y)pq-(2w-b)q^2 .
+\]
+The verifier rounds $x,y$ upwards on a grid of step $10^{-14}$ before
+maximizing this expression over $\R^2$. This gives an upper bound since
+the original distance coefficients on the simplex are nonnegative.
+In detail, write the quadratic as $2v^\top t-t^\top Ht$, where
+$v=(x,w)^\top$ and $t=(p,q)^\top$. The verifier checks
+$H_{11}>0$ and $\det H>0$ using rational arithmetic. It then uses
+$2v^\top H^{-1}v$ as an upper bound on $C(d)$, and rounds $x$
+downwards in $S_G$. The resulting ratios exceed the stated thresholds.
+\end{proof}
+
+\newpage
+\section{Finding and checking the certificates}\label{sec:check}
+\head{Search}
+Write $x$ for the vector of 21 distances followed by $z$. Associate
+a linear form $f$ with its coefficient vector. Replacing $xx^\top$
+by a symmetric matrix $X$ turns a product $fg$ into the linear
+expression $f^\top Xg$. To search for a violation, maximize the
+linearization of $zS$ subject to $0\le X_{22,22}\le1$ and a finite
+selection of the inequalities in the certificate. Homogeneity allows
+any genuine violation to be scaled to $z=1$.
+
+We used HiGHS to solve these linear programs. Given $X$, scan the
+basic forms for negative entries of $f^\top Xg$. To find useful
+mass vectors for a fixed $g$, form a symmetric matrix $B$ with zero
+diagonal and off-diagonal entries equal to the distance coordinates of
+$Xg$. For a probability vector $p$, the linearized product of its
+mass slack with $g$ is $(Xg)_{22}-2p^\top Bp$. Transferring mass $t$
+from $j$ to $i$ increases $p^\top Bp$ by
+\[
+ 2t\big((Bp)_i-(Bp)_j\big)-2t^2 B_{ij}.
+\]
+Starting from a finite grid, these one-dimensional updates give
+candidates that we round to rational weights. Multiplying through by
+the squared denominator gives a form $F_u$ of \eqref{eq:forms}.
+For the last cases, directions of negative curvature of $X$ also
+suggest squares of integer linear forms.
+
+When separation stalls, a large discrepancy between $X_{ii}$ and
+$X_{i,22}^2$ at $X_{22,22}=1$ suggests a split in coordinate $i$.
+A dual solution suggests a set of rows for \eqref{eq:certificate}.
+We solve the coefficient equations over the rationals on that support,
+clear denominators and check the signs. Neither the choice of cuts
+nor the stopping tolerance enters the proof.
+
+\head{Verification}
+The supplement contains the graph records, the trees, the multipliers
+and two implementations of the identity test. One expands the
+polynomial over the integers. The other evaluates it at each $e_i$
+and $e_i+e_j$ for $i<j$. For a homogeneous quadratic $P$ the mixed
+coefficient is
+\[
+ P(e_i+e_j)-P(e_i)-P(e_j).
+\]
+Thus the 253 evaluations determine all coefficients. The test points
+need not be metrics. Both checks reconstruct the inequalities and
+verify the branch cover, including the unsplit case.
+
+\head{Reproduction}
+From the \texttt{supplement} directory, run the following with
+Python 3.10 or later. No external packages are required.
+\begin{verbatim}
+  python census/audit.py
+  python census/replay24.py
+  python remaining/run.py
+\end{verbatim}
+The last command checks the deletion of edge $56$, the absence of
+spectral midpoint rows for $\G{753}$, both remaining certificates
+and the two product-of-stars calculations. The programs verify finite
+identities. The tensor implications rely on the cited results.
+
+\newpage
+\section{What the gap leaves open}
+A normalized spectral point is constrained by prices on subsets.
+The following observation illustrates why a product of stars can give
+a large value of $\kappa$ without giving a comparable tensor lower bound.
+This section alone assumes the Euclidean patch law (H9) of \cite{T},
+from \cite[Theorem 4.2]{ATG}.
+
+\begin{proposition}
+Allow the radii in the construction of Theorem~\ref{thm:gaps} to vary
+by site, keeping the $A$ sites on distinct arms, the $B$ sites on
+two distinct arms of the second star and all $C$ sites on the same third arm.
+Assume positive radii. If this distance table occurs in a $\cat$
+spectral space with shared-label price $z$ satisfying the patch law,
+then $S_G\le(25/3)z$ for $\G{753}$ and $S_G\le10z$ for the other two.
+\end{proposition}
+\begin{proof}
+Two $A$ sites, a $B$ site and a $C$ site have the distances of four
+points on the four coordinate rays in the plane. Rigidity of the
+$\cat$ subembedding theorem \cite[p.~312]{BFW} makes their convex hull
+flat. By the patch law their diagonal price is half the perimeter,
+at most $z$. Let $a,b$ be the average radii in $A,B$, let $r_k$ be
+the radius of the $k$th site in $C$, and let $x_k,y$ be the average
+$A$--$C_k$ and $A$--$B$ distances. Averaging and convexity give
+\[
+ x_k+y\le z,\qquad x_k\ge\sqrt{a^2+r_k^2},\qquad
+ y\ge\sqrt{a^2+b^2}.
+\]
+For $\G{753}$ write $x=x_1,r=r_1$. Uniform mass on $A$ gives
+$3a\le z$. By Cauchy--Schwarz, $5a+4b\le 6.5y$ and
+$1.5a+2r\le 2.5x$. Hence
+\[
+ S_G=12a+4b+4x+2r\le6.5(x+y)+5.5a\le(25/3)z.
+\]
+For $\G{764}$ put $r=\max r_k$, $x=\max x_k$. The edge in $C$
+has length $|r_1-r_2|$, so
+$S_G\le6a+6b+6x+4r\le6\sqrt2\,y+10x\le10z$.
+Deletion gives the same inequality for $\G{763}$.
+\end{proof}
+
+\noindent General configurations need not contain these quadrilaterals.
+Deciding whether any of the three exponents exceeds $L$ remains open.
+
+\smallskip
+\noindent\textbf{Computational disclosure.}
+OpenAI Codex assisted with the derivations, implementation, verification
+and drafting. The two checkers were developed in the same workflow.
+The results have not undergone independent external review.
+
+\begin{thebibliography}{10}
+\bibitem{AMW} J. Alman, M. Micha{\l}ek and V. Vassilevska Williams,
+\emph{Upper and lower bounds for the universal asymptotic rank exponent},
+\href{https://hexagonmath.org/2611.01211v1}{Hexagon 2611.01211v1} (2026).
+\bibitem{BFW} S. M. Buckley, K. Falk and D. J. Wraith,
+\emph{Ptolemaic spaces and CAT(0)}, Glasgow Math. J. \textbf{51} (2009), 301--314.
+\bibitem{J} W. Jiang, \emph{A strict Ptolemy--Zhou relaxation gap for a fixed six-vertex graph tensor},
+\href{https://github.com/WenJ234/graph-tensor-asymptotic-rank/blob/264264d6891aa417479707714fac3d8164e09aec/nine-edge/strict-pz-gap-Wen-Jiang.pdf}{verification supplement}, 1 December 2026.
+\bibitem{ATG} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{\emph{Arithmetic tensor geometry}}, OpenAI Math Release, 11 December 2026.
+\bibitem{E} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, 24 November 2026.
+\bibitem{N} OpenAI, \emph{The matrix multiplication exponent is nine fourths}, 24 November 2026.
+\href{https://github.com/openai/math/blob/3344da5/lean/OAI/LinearAlgebra/MatrixExponent/Rectangle/Consequences.lean}{Lean library, commit 3344da5, Rectangle.Consequences.minimum}.
+\bibitem{T} T. S. Tomar, \emph{Euclidean prices for tensors and graphs},
+\href{https://hexagonmath.org/pdf/2612.00226v5}{Hexagon 2612.00226v5} (2026).
+\bibitem{Data} T. S. Tomar, \href{https://github.com/tejasvi/euclidean-prices-tensors-graphs/tree/9f03cecf86ec89d913babc70d65d04c19db5d66b/anc/graphs}{\emph{Ancillary graph data for version 5}}, commit 9f03cec, 2026.
+\bibitem{W} Z. Wang, Y. Cao, H. Li and X.-S. Gao, \emph{Three-block bounds for the asymptotic rank of weighted graph tensors}, \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1} (2026).
+\bibitem{Z} H. Zhou, \emph{Asymptotic rank of weighted graph tensors via completely positive bounds}, \href{https://arxiv.org/abs/2610.34273v3}{arXiv:2610.34273v3} (2026).
+\end{thebibliography}
+\end{document}

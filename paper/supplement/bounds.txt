@@ -1,0 +1,8 @@
+763 is 764 minus edge 56. Lower scores verified.
+PASS 75308470 847/100 40 10120
+PASS 753 847/100 40 leaves 10120 rows 0 spectral midpoint rows
+PASS 76410146 5073/500 91 23023
+PASS 764 5073/500 91 leaves 23023 rows 363 spectral midpoint rows
+CAT(0) lower bounds, rounded down: 753 > 8.461918, 763 and 764 > 10.146585
+764 and 763: gap to 5073/500 exceeds 117/200000
+All checks passed.
